@@ -13,7 +13,11 @@
   if(ko&&!bot){
     document.documentElement.className='wait';
     setTimeout(function(){ document.documentElement.className=''; },15000);
-    go();
+    /* 「불러오는 중」이 화면에 그려진 다음에 넘긴다. 먼저 넘기면 흰 화면만 보인다 */
+    document.addEventListener('DOMContentLoaded',function(){
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(go,30); }); });
+      setTimeout(go,400);
+    });
   }
   ['pointermove','pointerdown','keydown','wheel'].forEach(function(k){ addEventListener(k,go,{passive:true}); });
 })();
