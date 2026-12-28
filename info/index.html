@@ -35,12 +35,17 @@ a{right:50%;bottom:14vh;transform:translateX(50%)}
 }
 .wait,.wait body{background:#fff}
 .wait body::before,.wait a{display:none}
+#load{display:none}
+.wait #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#231960;font:700 22px/1.4 "Malgun Gothic",system-ui,sans-serif}
+#load i{width:52px;height:52px;box-sizing:border-box;border:6px solid #e4e1f2;border-top-color:#4a35c8;border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 a:focus-visible{outline:4px solid #fff;outline-offset:3px}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
 <body>
 <h1>대방중 정보 교실</h1>
+<div id="load" role="status"><i></i>불러오는 중</div>
 <a id="go" href="https://script.google.com/a/macros/daebang.sen.ms.kr/s/AKfycbwsVTOklX2l-7GJ_AY8HG3Gm6Jhfo1nqQU8M8c8frrdwtD7bn8b5bV1QFq0z20ULRRe/exec">들어가기</a>
 </body>
 </html>
