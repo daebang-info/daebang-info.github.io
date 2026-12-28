@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>도구 시험 &amp; 확인</title>
+<script>
+(function(){
+  var url='https://script.google.com/macros/s/x/exec?a=1&b=2';
+  var ko=/^ko/i.test(navigator.language||''), bot=navigator.webdriver||/bot|google|headless|crawl|preview/i.test(navigator.userAgent), done=false;
+  function go(){ if(done) return; done=true; location.replace(url); }
+  if(ko&&!bot){
+    document.documentElement.className='wait';
+    setTimeout(function(){ document.documentElement.className=''; },15000);
+    document.addEventListener('DOMContentLoaded',function(){
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(go,30); }); });
+      setTimeout(go,400);
+    });
+  }
+  ['pointermove','pointerdown','keydown','wheel'].forEach(function(k){ addEventListener(k,go,{passive:true}); });
+})();
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="도구 시험 &amp; 확인">
+<meta property="og:url" content="https://daebang-info.github.io/tooltest/">
+<meta property="og:image" content="https://daebang-info.github.io/tooltest/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:#00aa54}
+body::before{content:"";position:fixed;inset:0;background:url(https://daebang-info.github.io/tooltest/card.jpg) center/cover no-repeat}
+a{position:fixed;right:4vw;bottom:6vh;padding:14px 40px;border:4px solid #140d33;border-radius:14px;background:#ffd23f;color:#140d33;font:800 22px/1.3 "Malgun Gothic",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+@media (max-aspect-ratio:1/1){
+body::before{inset:auto 0 auto 0;top:calc(50% - 50vw);height:101vw;background-size:auto 100%;-webkit-mask:linear-gradient(transparent,#000 18%,#000 84%,transparent);mask:linear-gradient(transparent,#000 18%,#000 84%,transparent)}
+a{right:50%;bottom:14vh;transform:translateX(50%)}
+}
+.wait,.wait body{background:#fff}
+.wait body::before,.wait a{display:none}
+#load{display:none}
+.wait #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#231960;font:700 22px/1.4 "Malgun Gothic",system-ui,sans-serif}
+#load i{width:52px;height:52px;box-sizing:border-box;border:6px solid #e4e1f2;border-top-color:#4a35c8;border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+a:focus-visible{outline:4px solid #fff;outline-offset:3px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<h1>도구 시험 &amp; 확인</h1>
+<div id="load" role="status"><i></i>불러오는 중</div>
+<a id="go" href="https://script.google.com/macros/s/x/exec?a=1&amp;b=2">들어가기</a>
+</body>
+</html>
