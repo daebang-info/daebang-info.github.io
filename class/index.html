@@ -20,6 +20,7 @@ a{position:fixed;right:4vw;bottom:6vh;padding:14px 40px;border:4px solid #140d33
 body::before{inset:auto 0 auto 0;top:calc(50% - 50vw);height:101vw;background-size:auto 100%;-webkit-mask:linear-gradient(transparent,#000 18%,#000 84%,transparent);mask:linear-gradient(transparent,#000 18%,#000 84%,transparent)}
 a{right:50%;bottom:14vh;transform:translateX(50%)}
 }
+a[hidden]{display:none}
 a:focus-visible{outline:4px solid #fff;outline-offset:3px}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
@@ -31,6 +32,8 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 (function(){
   var done=false;
   function go(){ if(done) return; done=true; location.replace(document.getElementById('go').href); }
+  var ko=/^ko/i.test(navigator.language||''), bot=navigator.webdriver||/bot|google|headless|crawl|preview/i.test(navigator.userAgent);
+  if(ko&&!bot){ var b=document.getElementById('go'); b.hidden=true; setTimeout(function(){ b.hidden=false; },4000); go(); }
   ['pointermove','pointerdown','keydown','wheel'].forEach(function(k){ addEventListener(k,go,{passive:true}); });
 })();
 </script>
